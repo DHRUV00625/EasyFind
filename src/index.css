@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --bg-page: #050505;
+  --bg-surface: #0b0b0b;
+  --bg-elevated: #121212;
+
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-muted: #737373;
+
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-bright: rgba(255, 255, 255, 0.42);
+
+  --glow-text: 0 0 14px rgba(255, 255, 255, 0.35);
+  --glow-box: 0 0 18px rgba(255, 255, 255, 0.06);
+  --glow-box-hover: 0 0 26px rgba(255, 255, 255, 0.16);
+  --glow-solid: 0 0 20px rgba(255, 255, 255, 0.25);
+  --glow-solid-hover: 0 0 30px rgba(255, 255, 255, 0.42);
+
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 300ms;
+  --duration-slow: 450ms;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glow-text {
+  color: var(--text-primary);
+  text-shadow: var(--glow-text);
+}
+
+.glow-border {
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--glow-box);
+  transition:
+    border-color var(--duration-fast) var(--ease-smooth),
+    box-shadow var(--duration-slow) var(--ease-smooth);
+}
+
+.card-neon {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--glow-box);
+  transition:
+    border-color var(--duration-fast) var(--ease-smooth),
+    box-shadow var(--duration-slow) var(--ease-smooth),
+    transform var(--duration-fast) var(--ease-smooth);
+}
+
+.card-neon:hover {
+  border-color: var(--border-bright);
+  box-shadow: var(--glow-box-hover);
+}
+
+.btn-neon {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--glow-box);
+  transition:
+    background-color var(--duration-fast) var(--ease-smooth),
+    border-color var(--duration-fast) var(--ease-smooth),
+    box-shadow var(--duration-slow) var(--ease-smooth),
+    opacity var(--duration-fast) var(--ease-smooth);
+}
+
+.btn-neon:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: var(--border-bright);
+  box-shadow: var(--glow-box-hover);
+}
+
+.btn-neon:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-neon-solid {
+  background-color: var(--text-primary);
+  color: var(--bg-page);
+  border: 1px solid var(--text-primary);
+  box-shadow: var(--glow-solid);
+  transition:
+    background-color var(--duration-fast) var(--ease-smooth),
+    box-shadow var(--duration-slow) var(--ease-smooth),
+    opacity var(--duration-fast) var(--ease-smooth);
+}
+
+.btn-neon-solid:hover:not(:disabled) {
+  background-color: #e5e5e5;
+  box-shadow: var(--glow-solid-hover);
+}
+
+.btn-neon-solid:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.input-neon {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  transition:
+    border-color var(--duration-fast) var(--ease-smooth),
+    box-shadow var(--duration-fast) var(--ease-smooth);
+}
+
+.input-neon::placeholder {
+  color: var(--text-muted);
+}
+
+.input-neon:focus {
+  outline: none;
+  border-color: var(--border-bright);
+  box-shadow: var(--glow-box-hover);
+}
+
+.skeleton-neon {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-sweep 1.8s ease-in-out infinite;
+}
+
+@keyframes skeleton-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Faint monochrome gradient drift when hero video is unavailable */
+.hero-fallback-bg {
+  background: radial-gradient(circle at 30% 35%, rgba(255, 255, 255, 0.08), transparent 55%),
+    radial-gradient(circle at 75% 65%, rgba(255, 255, 255, 0.05), transparent 50%),
+    #050505;
+  background-size: 140% 140%;
+  animation: hero-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes hero-drift {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+.svg-glow {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+}
+
+/* Dark monochrome filter for Leaflet OpenStreetMap tiles */
+.leaflet-container {
+  background-color: #0a0a0a;
+}
+
+.leaflet-tile-pane {
+  filter: invert(100%) grayscale(100%) brightness(82%) contrast(105%);
+}
+
+.leaflet-control-attribution {
+  background-color: rgba(5, 5, 5, 0.8) !important;
+  color: #737373 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #b3b3b3 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
